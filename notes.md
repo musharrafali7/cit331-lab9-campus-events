@@ -31,3 +31,15 @@
 3. Date validation checks strict format/calendar validity via `DateTimeImmutable::createFromFormat("!Y-m-d", ...)` + round-trip check, and checks that it is not before `today`.
 4. Changing the category to `Hacking` in DevTools showed: `"Choose a category from the list."` because `in_array(..., CATEGORIES, true)` enforces strict allow-list membership.
 5. Escape on output (not on save) so stored data stays intact and accurate for JSON/CSV/editing while HTML rendering remains safe.
+## Task 5: delete and export
+| Address | Status | What the page shows |
+| events.php | 200 | Events table, stats tiles, and filter form |
+| delete.php (typed in the address bar) | 405 | 405 Method Not Allowed: use the Delete button on the events page. |
+| nonexistent.php | 404 | Apache Not Found page |
+| data/events.json | 403 | Forbidden (blocked by data/.htaccess) |
+| export.php | 200 | CSV attachment download with UTF-8 BOM |
+
+1. Delete must use POST so prefetchers, crawlers, or `<img>` tags cannot trigger destructive state changes.
+2. `Content-Type: text/csv; charset=utf-8` sets the media type, and `Content-Disposition: attachment; filename=...` forces a file download with that name.
+3. `basename()` strips directory traversal segments (like `../`) before `unlink()` so only a file inside `uploads/` can be removed.
+4. `fputcsv()` quotes and escapes fields containing commas, quotes, or newlines so CSV columns stay aligned.

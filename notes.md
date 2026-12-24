@@ -43,3 +43,14 @@
 2. `Content-Type: text/csv; charset=utf-8` sets the media type, and `Content-Disposition: attachment; filename=...` forces a file download with that name.
 3. `basename()` strips directory traversal segments (like `../`) before `unlink()` so only a file inside `uploads/` can be removed.
 4. `fputcsv()` quotes and escapes fields containing commas, quotes, or newlines so CSV columns stay aligned.
+## Task 6: upload
+| Test | Result |
+| Normal PNG | Accepted; saved with a random hex filename in uploads/ and shown as thumbnail |
+| File over 1 MB | Rejected with size error; nothing saved |
+| fake.jpg (really text) | Rejected by finfo/getimagesize check; nothing saved |
+| shell.png (really PHP) | Rejected by finfo/getimagesize check; nothing saved |
+
+1. Browsers and filenames can be spoofed (`Content-Type` headers and extensions are untrusted); `finfo` inspects file bytes directly.
+2. Random names prevent overwriting existing files and hide predictable paths/original names.
+3. `uploads/.htaccess` blocks PHP/script execution inside `uploads/` and disables directory listing (`Options -Indexes`).
+4. `upload_max_filesize` and `post_max_size` in `php.ini` (along with `max_file_uploads`) limit upload size.

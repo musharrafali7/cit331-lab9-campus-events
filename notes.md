@@ -25,3 +25,9 @@
 2. ISO dates (`YYYY-MM-DD`) are zero-padded and ordered from most- to least-significant field, so string comparison matches chronological order.
 3. Whitelisting `$messages` prevents reflected XSS—an attacker cannot inject HTML/JS via `?msg=`.
 4. Statistics use `count()`, `array_filter()`, `array_sum()`, `array_column()`, and `array_count_values()`.
+## Task 4: add
+1. Post-Redirect-Get responds to a successful POST with a 302 redirect to a GET page, preventing duplicate submissions if the user refreshes (F5).
+2. `filter_var($old["seats"], FILTER_VALIDATE_INT, ...)` validates seats and returns `false` for `"ten"`.
+3. Date validation checks strict format/calendar validity via `DateTimeImmutable::createFromFormat("!Y-m-d", ...)` + round-trip check, and checks that it is not before `today`.
+4. Changing the category to `Hacking` in DevTools showed: `"Choose a category from the list."` because `in_array(..., CATEGORIES, true)` enforces strict allow-list membership.
+5. Escape on output (not on save) so stored data stays intact and accurate for JSON/CSV/editing while HTML rendering remains safe.

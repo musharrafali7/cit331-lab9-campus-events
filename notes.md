@@ -54,3 +54,15 @@
 2. Random names prevent overwriting existing files and hide predictable paths/original names.
 3. `uploads/.htaccess` blocks PHP/script execution inside `uploads/` and disables directory listing (`Options -Indexes`).
 4. `upload_max_filesize` and `post_max_size` in `php.ini` (along with `max_file_uploads`) limit upload size.
+## Task 7: attack table
+| # | What I did | What happened | Code that stopped it |
+| 1 | Submitted title `<img src=x onerror=alert(1)>` | Rendered literally; no alert | `e()` (`htmlspecialchars` with `ENT_QUOTES`) |
+| 2 | Opened `events.php?q=<script>alert(1)</script>` | Shown as text in search input | `e()` on `value="<?= e($q) ?>"` |
+| 3 | Opened `delete.php` via GET | Returned 405 with `Allow: POST`; no deletion | `$_SERVER["REQUEST_METHOD"] !== "POST"` guard |
+| 4 | Posted `id=abc` to `delete.php` | Redirected with `notfound`; no deletion | `filter_var(..., FILTER_VALIDATE_INT)` + `findEvent()` |
+| 5 | Uploaded >1 MB image | Rejected with size error; nothing saved | `$file["size"] > 1_000_000` check |
+| 6 | Uploaded text renamed to `.png` | Rejected as non-image; nothing saved | `finfo` MIME check + `getimagesize()` |
+| 7 | Requested `data/events.json` and `uploads/` | Both returned 403; no directory listing | `data/.htaccess` & `uploads/.htaccess` |
+| 8 | Requested `api/events.php?id=1%20OR%201=1` | Returned 404 JSON error | `filter_var(..., FILTER_VALIDATE_INT)` |
+
+Something I would still improve: Add CSRF tokens on POST forms, authentication/session login for admin actions, and migrate storage to MySQL.

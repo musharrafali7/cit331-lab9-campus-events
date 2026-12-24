@@ -6,3 +6,10 @@
 3. What is the PHP equivalent of JavaScript's map, filter and reduce? ...
 4. What does usort need as its second argument, and what does <=> return? ...
 5. Why is an array of records the same shape as JSON? ...
+
+## Task 2: storage
+1. LOCK_EX applies an exclusive write lock so concurrent requests cannot interleave or corrupt writes.
+2. loadEvents() returns an empty array on missing, empty, or invalid JSON so errors are handled safely instead of crashing or leaking internals.
+3. data/.htaccess denies direct browser downloads of the raw JSON file while PHP still reads it from disk.
+4. Storage test output: 6, 7, yes, 7, yes, yes, 6.
+5. Without locking, two simultaneous saves can overwrite each other or leave truncated/invalid JSON.

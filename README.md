@@ -9,4 +9,5 @@ Built for CIT331 Web Technologies, Lab 9.
 Put this folder inside XAMPP htdocs, start Apache and open
 http://localhost/cit331-lab9-campus-events/events.php
  
-Student: YOUR NAME, Roll No. YOUR ROLL NUMBER
+Student: Musharraf Ali
+Roll No.: 24L-0019

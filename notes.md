@@ -13,3 +13,15 @@
 3. data/.htaccess denies direct browser downloads of the raw JSON file while PHP still reads it from disk.
 4. Storage test output: 6, 7, yes, 7, yes, yes, 6.
 5. Without locking, two simultaneous saves can overwrite each other or leave truncated/invalid JSON.
+## Task 3: list
+| Address | Events shown |
+| category=Workshop | 2 |
+| when=upcoming | 4 |
+| when=past | 2 |
+| q=lab | 3 |
+| category=Talk&when=past | 0 |
+
+1. `use ($category, $when, $q, $today)` imports those outer variables into the anonymous filter callback so it can compare each event against them.
+2. ISO dates (`YYYY-MM-DD`) are zero-padded and ordered from most- to least-significant field, so string comparison matches chronological order.
+3. Whitelisting `$messages` prevents reflected XSS—an attacker cannot inject HTML/JS via `?msg=`.
+4. Statistics use `count()`, `array_filter()`, `array_sum()`, `array_column()`, and `array_count_values()`.
